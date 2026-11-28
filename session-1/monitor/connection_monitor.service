@@ -1,6 +1,6 @@
 [Unit]
-Description=File change monitor with login session attribution (inotify + auditd)
-Documentation=file:/opt/monitor/protectedfiles.py
+Description=Session connection monitor with login session and source IP attribution
+Documentation=file:/opt/monitor/connection_logger.py
 After=local-fs.target network.target auditd.service
 Wants=auditd.service
 
@@ -8,7 +8,6 @@ Wants=auditd.service
 Type=simple
 User=root
 WorkingDirectory=/opt/monitor
-ExecStart=/usr/bin/python3 /opt/monitor/protected_files.py
 ExecStart=/usr/bin/python3 /opt/monitor/connection_logger.py
 Environment=PYTHONUNBUFFERED=1
 Restart=on-failure

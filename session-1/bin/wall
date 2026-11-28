@@ -30,4 +30,4 @@ if (( ! found )); then
   exit 1
 fi
 
-wall $message
+/usr/bin/wall $message

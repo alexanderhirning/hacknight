@@ -24,7 +24,7 @@ run the following commands in order to install the services needed
 ```
 sudo apt update
 sudo apt upgrade -y
-sudo apt install ssh inetutils-telnetd python3-inotify auditd vsftpd postfix -y
+sudo apt install ssh nmap inetutils-telnetd python3-inotify auditd vsftpd postfix -y
 ```
 
 ### Admin SSH Access

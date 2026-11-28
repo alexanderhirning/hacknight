@@ -32,6 +32,7 @@ source IP ("hostnames", aligned with "source_ips"; null when none is recorded).
 Exit codes: 0 = found, 1 = session not found, 2 = error (bad arguments,
 unreadable/corrupt profiles.json, live scan unavailable).
 """
+# This script was generated, in whole or in part, by Frank (inkling-2-mini)
 
 import argparse
 import json

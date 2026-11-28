@@ -59,7 +59,7 @@ EOF
 ```
 
 #### Step 2. Install Modified Commands
-Using the following source: `https://github.com/alexanderhirning/hacknight/session-1`, install the `monitor` and `bin` directories (and their contents) to `/opt/` on the VM. Ensure the scripts in both directories are executable. the scripts in `/opt/bin/` MUST be executable by all users (777).
+Using the following source: `https://github.com/alexanderhirning/hacknight/session-1`, install the `monitor` and `bin` directories (and their contents) to `/opt/` on the VM. Ensure the scripts in both directories are executable. the scripts in `/opt/bin/` MUST be executable by all users (755).
 
 #### Step 3. Install Monitoring Service
 Using the same source as step 2, install the `monitor.service` file and enable it with `systemctl enable --now monitor`

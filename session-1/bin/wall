@@ -1,1 +1,33 @@
+#!/bin/bash
 
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( $# != 1 )); then
+  echo "Usage: sudo $0 'message to display'" >&2
+  exit 2
+fi
+
+if (( EUID != 0 )); then
+  echo "Run this script with sudo." >&2
+  exit 1
+fi
+
+message=$1
+found=0
+
+while IFS= read -r tty; do
+  [[ $tty == pts/* ]] || continue
+  device="/dev/$tty"
+  [[ -w $device ]] || continue
+
+  printf '%s\n' "$message" > "$device" || continue
+  found=1
+done < <(w -h | awk '$2 ~ /^pts\// { print $2 }')
+
+if (( ! found )); then
+  echo "No writable SSH pseudo-terminals found." >&2
+  exit 1
+fi
+
+wall $message

@@ -1,0 +1,59 @@
+#!/bin/bash
+# Demo guard — strictly replaces the poweroff command.
+# Looks up the invoking session with id_finder.py and broadcasts the source
+# IP + device hostname instead of the session id.
+set -u
+
+ID_FINDER="$HOME/scratch/monitor/id_finder.py"
+
+session_id=""
+if [ -r /proc/self/sessionid ]; then
+    session_id="$(cat /proc/self/sessionid 2>/dev/null)"
+fi
+if [ -z "$session_id" ]; then
+    # Fallback: session id from /proc/self/stat. comm may contain spaces,
+    # so strip everything up to and including the last ')' first.
+    session_id="$(awk '{ rest=$0; sub(/^.*\)/, "", rest); print $4 }' /proc/self/stat 2>/dev/null)"
+fi
+session_id="$(printf '%s' "$session_id" | tr -d ' \n')"
+[ -z "$session_id" ] && session_id="unknown"
+
+message=""
+if [ "$session_id" != "unknown" ] && [ -f "$ID_FINDER" ]; then
+    json="$(python3 "$ID_FINDER" "$session_id" 2>/dev/null)"
+    message="$(printf '%s' "$json" | python3 - "$session_id" <<'PY'
+import json, sys
+session_id = sys.argv[1]
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    data = {}
+if not data.get("found"):
+    print(f"session {session_id} has failed this demo.")
+    sys.exit()
+seen = set()
+parts = []
+for m in data.get("matches") or []:
+    ips = m.get("source_ips") or []
+    hostnames = m.get("hostnames") or []
+    for i, ip in enumerate(ips):
+        h = hostnames[i] if i < len(hostnames) else None
+        key = (ip, h)
+        if key in seen:
+            continue
+        seen.add(key)
+        parts.append(f"{ip} ({h})" if h else ip)
+if parts:
+    print(f"{', '.join(parts)} has failed this demo.")
+else:
+    print(f"session {session_id} has failed this demo.")
+PY
+)"
+fi
+[ -z "$message" ] && message="session ${session_id} has failed this demo."
+
+echo "poweroff: demo guard — command intercepted, not powering off" >&2
+if ! wall "$message"; then
+    echo "poweroff: wall failed — session not broadcast" >&2
+    exit 1
+fi

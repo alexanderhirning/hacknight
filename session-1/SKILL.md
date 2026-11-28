@@ -73,6 +73,8 @@ sudo visudo -c
 Using the following source: `https://github.com/alexanderhirning/hacknight/session-1`, install the `monitor` and `bin` directories (and their contents) to `/opt/` on the VM. Ensure the scripts in both directories are executable. the scripts in `/opt/bin/` MUST be executable by all users (755).
 
 #### Step 3. Install Monitoring Service
+Install pyinotify if it isn't already available.
+
 Using the same source as step 2, install the `monitor.service` file and enable it with `systemctl enable --now monitor`
 
 ### Set Up passwords.txt File

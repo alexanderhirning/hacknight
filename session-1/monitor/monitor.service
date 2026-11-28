@@ -1,1 +1,23 @@
+[Unit]
+Description=File change monitor with login session attribution (inotify + auditd)
+Documentation=file:/opt/monitor/protectedfiles.py
+After=local-fs.target network.target auditd.service
+Wants=auditd.service
 
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/monitor
+ExecStart=/usr/bin/python3 /opt/monitor/protected_files.py
+ExecStart=/usr/bin/python3 /opt/monitor/connection_logger.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+
+# Output goes to the journal: journalctl -u monitor.service -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=monitor
+
+[Install]
+WantedBy=multi-user.target

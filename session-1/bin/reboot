@@ -4,6 +4,11 @@
 # IP + device hostname instead of the session id.
 set -u
 
+if (( EUID != 0 )); then
+  echo "Running this command requires sudo." >&2
+  exit 1
+fi
+
 ID_FINDER="/opt/monitor/id_finder.py"
 
 session_id=""

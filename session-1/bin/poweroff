@@ -4,7 +4,7 @@
 # IP + device hostname instead of the session id.
 set -u
 
-ID_FINDER="$HOME/scratch/monitor/id_finder.py"
+ID_FINDER="/opt/monitor/id_finder.py"
 
 session_id=""
 if [ -r /proc/self/sessionid ]; then

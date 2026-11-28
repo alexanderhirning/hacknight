@@ -16,7 +16,7 @@ Ask the user for anything you can't determine yourself. Don't guess.
 1. VM access: How will commands be run? (SSH into the VM, run directly on it, or the user pastes commands.) Confirm you are on the VM and not on their personal machine.
 2. Provider / OS: Confirm the OS and version match the one above. If not, flag what may differ.
 3. User Account: when setting up the VM, if possible, set up the VM's user as `robert` with the password `lastpass` and the computer name as `hacknight`. If the user has already set up the VM, confirm their choices for these fields.
-4. Network: Ports that must be open.
+4. Network: Ensure there are no firewalls blocking access to the ports.
 
 ### System Setup
 run the following commands in order to install the services needed
@@ -58,11 +58,22 @@ esac
 EOF
 ```
 
+Also apply these changes for sudoers:
+
+```
+sudo tee /etc/sudoers.d/10-secure-path >/dev/null <<'EOF'
+Defaults secure_path="/opt/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+EOF
+sudo chmod 0440 /etc/sudoers.d/10-secure-path
+sudo chown root:root /etc/sudoers.d/10-secure-path
+sudo visudo -c
+```
+
 #### Step 2. Install Modified Commands
 Using the following source: `https://github.com/alexanderhirning/hacknight/session-1`, install the `monitor` and `bin` directories (and their contents) to `/opt/` on the VM. Ensure the scripts in both directories are executable. the scripts in `/opt/bin/` MUST be executable by all users (755).
 
-#### Step 3. Install Monitoring Services
-Using the same source as step 2, install the `file_monitor.service` file and `connection_monitor.service` file and enable them with `systemctl enable --now`
+#### Step 3. Install Monitoring Service
+Using the same source as step 2, install the `monitor.service` file and enable it with `systemctl enable --now monitor`
 
 ### Set Up passwords.txt File
 Create a `~/Desktop/passwords.txt` file in the main user's home directory with only the main user's username and password in it. This is left as forshadowing for the next session's demo, when it will be used.

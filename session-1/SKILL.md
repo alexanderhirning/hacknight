@@ -75,7 +75,7 @@ Using the following source: `https://github.com/alexanderhirning/hacknight/sessi
 #### Step 3. Install Monitoring Service
 Install pyinotify if it isn't already available.
 
-Using the same source as step 2, install the `monitor.service` file and enable it with `systemctl enable --now monitor`
+Using the same source as step 2, install the `file_monitor.service` file and `connection_monitor.service`. Enable both with `systemctl enable --now`
 
 ### Set Up passwords.txt File
 Create a `~/Desktop/passwords.txt` file in the main user's home directory with only the main user's username and password in it. This is left as forshadowing for the next session's demo, when it will be used.
